@@ -1,0 +1,11 @@
+Model Information:
+* title:	Sugar rush karts | Storybook
+* source:	https://sketchfab.com/3d-models/sugar-rush-karts-storybook-05cffff8f28b4d18965b5b7e0e3b05f3
+* author:	Razy (https://sketchfab.com/Razy_Choco)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Sugar rush karts | Storybook" (https://sketchfab.com/3d-models/sugar-rush-karts-storybook-05cffff8f28b4d18965b5b7e0e3b05f3) by Razy (https://sketchfab.com/Razy_Choco) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
