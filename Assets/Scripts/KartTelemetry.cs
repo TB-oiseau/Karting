@@ -16,34 +16,34 @@ public class KartTelemetry : MonoBehaviour
 
         Rigidbody rb = _kart.GetComponent<Rigidbody>();
 
-        float speed = rb.linearVelocity.magnitude * 3.6f;
+        if (rb == null || _kart.Engine == null)
+            return;
+
+        float speedMs = rb.linearVelocity.magnitude;
+        float speedKmh = speedMs * 3.6f;
+
         float rpm = _kart.Engine.CurrentRpm;
         float torque = _kart.EngineTorque;
-        float forwardSpeed = _kart.ForwardSpeed;
 
         WheelState[] wheels = _kart.Wheels;
 
-        float rearFx = (wheels[KartController.RearLeft].Fx +
-                        wheels[KartController.RearRight].Fx) / 2f;
+        float rearFx =
+            wheels[KartController.RearLeft].Fx +
+            wheels[KartController.RearRight].Fx;
 
-        float frontFy = (wheels[KartController.FrontLeft].Fy +
-                         wheels[KartController.FrontRight].Fy) / 2f;
-
-        float averageSlip = 0f;
-
-        for (int i = 0; i < wheels.Length; i++)
-        {
-            averageSlip += Mathf.Abs(wheels[i].VLat);
-        }
-
-        averageSlip /= wheels.Length;
+        float frontFy =
+            wheels[KartController.FrontLeft].Fy +
+            wheels[KartController.FrontRight].Fy;
 
         _telemetryText.text =
-            $"Speed: {speed:F1} km/h\n" +
+            $"Speed: {speedMs:F1} m/s | {speedKmh:F1} km/h\n" +
             $"Engine RPM: {rpm:F0}\n" +
             $"Engine Torque: {torque:F1} Nm\n" +
             $"Rear Fx: {rearFx:F1} N\n" +
             $"Front Fy: {frontFy:F1} N\n" +
-            $"Average Slip: {averageSlip:F2} m/s";
+            $"FL vlat: {wheels[KartController.FrontLeft].VLat:F2} m/s\n" +
+            $"FR vlat: {wheels[KartController.FrontRight].VLat:F2} m/s\n" +
+            $"RL vlat: {wheels[KartController.RearLeft].VLat:F2} m/s\n" +
+            $"RR vlat: {wheels[KartController.RearRight].VLat:F2} m/s";
     }
 }

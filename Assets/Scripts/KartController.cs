@@ -214,7 +214,6 @@ namespace SimulationCourse
             float rollingResistance,
             bool isFrontWheel)
         {
-            // Для передних колёс учитываем угол поворота руля.
             Vector3 wheelForward = wheel.forward;
             Vector3 wheelRight = wheel.right;
 
